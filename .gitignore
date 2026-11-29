@@ -1,0 +1,12 @@
+build/
+*.hex
+*.bin
+*.map
+*.lst
+.mxproject
+.gdb-debug/
+
+# 本地文件，不入库
+week6_original.mp4
+*.jdebug.user
+*.bak-*

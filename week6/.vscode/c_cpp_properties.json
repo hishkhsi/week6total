@@ -1,0 +1,38 @@
+{
+    // IntelliSense 配置：把 application/ 下的三个业务目录加进来，
+    // 否则 VS Code 会在 remote_control.h / dji_motor.h / pid.h 上画红波浪线（编译其实是过的）。
+    "configurations": [
+        {
+            "name": "STM32F407",
+            "includePath": [
+                "${workspaceFolder}/Core/Inc",
+                "${workspaceFolder}/application",
+                "${workspaceFolder}/application/remote_control",
+                "${workspaceFolder}/application/motor",
+                "${workspaceFolder}/application/pid",
+                "${workspaceFolder}/Drivers/STM32F4xx_HAL_Driver/Inc",
+                "${workspaceFolder}/Drivers/STM32F4xx_HAL_Driver/Inc/Legacy",
+                "${workspaceFolder}/Drivers/CMSIS/Device/ST/STM32F4xx/Include",
+                "${workspaceFolder}/Drivers/CMSIS/Include",
+                "D:/14.3_rel1/lib/gcc/arm-none-eabi/14.3.1/include",
+                "D:/14.3_rel1/lib/gcc/arm-none-eabi/14.3.1/include-fixed",
+                "D:/14.3_rel1/arm-none-eabi/include"
+            ],
+            "defines": [
+                "USE_HAL_DRIVER",
+                "STM32F407xx"
+            ],
+            "compilerPath": "D:/14.3_rel1/bin/arm-none-eabi-gcc.exe",
+            "compilerArgs": [
+                "-mcpu=cortex-m4",
+                "-mthumb",
+                "-mfpu=fpv4-sp-d16",
+                "-mfloat-abi=hard"
+            ],
+            "cStandard": "c11",
+            "cppStandard": "c++17",
+            "intelliSenseMode": "gcc-arm"
+        }
+    ],
+    "version": 4
+}

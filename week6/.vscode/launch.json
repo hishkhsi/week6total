@@ -1,0 +1,95 @@
+{
+    // STM32F407IGH（C 板）调试配置，改自 week3 那份，只换了三处：
+    //   ELF  -> build/week6.elf
+    //   device / OpenOCD target -> STM32F407 / stm32f4x.cfg
+    //   svdFile -> 工程根的 STM32F407.svd（92 个外设，含 CAN1/TIM6/USART3）
+    //
+    // 快捷键 F5 启动调试，会先跑 tasks.json 里的 "build task" 编译。
+    // 注意：电机转动时禁止打断点/单步/暂停（第六周注意事项），要暂停就先拨 SWA 失能。
+    "version": "0.2.0",
+
+    "configurations": [
+
+        // ============================================================
+        // DAPLink / CMSIS-DAP（你手上那块 MuseLab DAPLink，走 OpenOCD）
+        // ============================================================
+        {
+            "name": "DAPLink",
+            "cwd": "${workspaceFolder}",
+
+            "executable": "${workspaceFolder}/build/week6.elf",
+
+            "request": "launch",
+            "type": "cortex-debug",
+
+            // C 板是 STM32F407IGH6，这里的写法与 CubeMX 工程名一致即可
+            "device": "STM32F407IG",
+
+            // 工程里没有 STM32F407.svd。要用外设寄存器视图就下载一份放到工程根，
+            // 然后把下面这行的注释去掉。
+            "svdFile": "${workspaceFolder}/STM32F407.svd",
+
+            "servertype": "openocd",
+
+            // 工程根的 openocd_dap.cfg 里已经写了 cmsis-dap + target/stm32f4x.cfg + adapter speed 1000
+            "configFiles": [
+                "openocd_dap.cfg"
+            ],
+
+            "overrideLaunchCommands": [
+                "monitor reset halt",
+                "load"
+            ],
+
+            "runToEntryPoint": "main",
+
+            "liveWatch": {
+                "enabled": false
+            },
+
+            "debuggerArgs": [
+                "-iex",
+                "set debug-file-directory ${workspaceFolder}/.gdb-debug",
+                "-iex",
+                "set remotetimeout 20"
+            ],
+
+            "preLaunchTask": "build task"
+        },
+
+        // ============================================================
+        // J-Link（实验室如果给你的是 J-Link，用这个；Ozone 也是走它）
+        // ============================================================
+        {
+            "name": "J-Link",
+            "cwd": "${workspaceFolder}",
+
+            "executable": "${workspaceFolder}/build/week6.elf",
+
+            "request": "launch",
+            "type": "cortex-debug",
+
+            "device": "STM32F407IG",
+
+            "servertype": "jlink",
+            "interface": "swd",
+
+            "svdFile": "${workspaceFolder}/STM32F407.svd",
+
+            "runToEntryPoint": "main",
+
+            "liveWatch": {
+                "enabled": false
+            },
+
+            "debuggerArgs": [
+                "-iex",
+                "set debug-file-directory ${workspaceFolder}/.gdb-debug",
+                "-iex",
+                "set remotetimeout 20"
+            ],
+
+            "preLaunchTask": "build task"
+        }
+    ]
+}

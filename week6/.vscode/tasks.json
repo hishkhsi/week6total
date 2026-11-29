@@ -1,0 +1,44 @@
+{
+    // VS Code 构建任务：Cortex-Debug 的三个 launch 配置按 F5 前都会先跑 "build task"。
+    // 用的是 CubeMX 生成的 Makefile，靠 mingw32-make 编译。
+    "version": "2.0.0",
+
+    "tasks": [
+        {
+            "label": "build task",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "-j12"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    // ARM GCC 不在系统 PATH 里，这里显式加进去
+                    "PATH": "D:\\14.3_rel1\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            // 只清编译产物，不动源码
+            "label": "clean task",
+            "type": "shell",
+            "command": "mingw32-make",
+            "args": [
+                "clean"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}",
+                "env": {
+                    "PATH": "D:\\14.3_rel1\\bin;${env:PATH}"
+                }
+            },
+            "problemMatcher": []
+        }
+    ]
+}
